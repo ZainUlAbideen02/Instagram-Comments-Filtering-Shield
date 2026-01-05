@@ -1,0 +1,177 @@
+/* Global Theme Variables */
+:root {
+    --primary: #FF6F61; /* Soft Coral */
+    --background: #FFF0F5; /* Lavender Blush */
+    --card-bg: #FFFFFF;
+    --text-dark: #2F4F4F; /* Dark Slate */
+    --text-light: #666;
+    --safe: #98FF98;
+    --danger: #D87093;
+    --shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--background);
+    color: var(--text-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+}
+
+header {
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: var(--primary);
+    margin-bottom: 5px;
+}
+
+header p {
+    color: var(--text-light);
+}
+
+/* Card Styling */
+.card {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+h2 {
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+textarea {
+    width: 100%;
+    height: 120px;
+    padding: 15px;
+    border: 2px solid #EEE;
+    border-radius: 15px;
+    font-family: inherit;
+    font-size: 1rem;
+    resize: none;
+    margin-bottom: 20px;
+    transition: border-color 0.3s ease;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+/* Button */
+button {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.3s, transform 0.2s;
+}
+
+button:hover {
+    background-color: #ff5847;
+    transform: scale(1.02);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* Results */
+.hidden {
+    display: none;
+}
+
+#resultSection {
+    margin-top: 30px;
+    border-top: 2px dashed #EEE;
+    padding-top: 20px;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.result-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.meter-container {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.progress-bar-bg {
+    background-color: #EEE;
+    border-radius: 10px;
+    height: 20px;
+    width: 100%;
+    overflow: hidden;
+    margin-top: 5px;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    transition: width 1s ease-out, background-color 0.5s;
+    border-radius: 10px;
+}
+
+#triggerSection {
+    background-color: rgba(216, 112, 147, 0.1);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+#triggerSection h4 {
+    color: var(--danger);
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+#triggerList {
+    font-weight: bold;
+    color: var(--text-dark);
+}
+
+footer {
+    margin-top: 30px;
+    font-size: 0.8rem;
+    color: #AAA;
+}

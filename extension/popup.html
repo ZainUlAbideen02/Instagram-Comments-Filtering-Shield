@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            width: 260px;
+            background: #0f172a;
+            color: #fff;
+            font-family: sans-serif;
+            padding: 15px;
+        }
+
+        h3 {
+            margin: 0 0 10px 0;
+            border-bottom: 2px solid #3b82f6;
+            padding-bottom: 5px;
+            font-size: 16px;
+        }
+
+        /* Stats Box */
+        .stat-box {
+            background: #1e293b;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .label {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        .count {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .safe {
+            color: #10b981;
+        }
+
+        .toxic {
+            color: #ef4444;
+        }
+
+        /* Input Section */
+        .section-title {
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 8px;
+            color: #cbd5e1;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 6px;
+            border-radius: 4px;
+            border: none;
+            font-size: 12px;
+            outline: none;
+        }
+
+        button#addBtn {
+            padding: 6px 12px;
+            background: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button#addBtn:hover {
+            background: #2563eb;
+        }
+
+        /* The Tag List (Removable Words) */
+        #wordList {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            max-height: 100px;
+            overflow-y: auto;
+        }
+
+        .tag {
+            background: #334155;
+            color: #e2e8f0;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tag span.remove {
+            color: #ef4444;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .tag span.remove:hover {
+            color: #ff0000;
+        }
+
+        .empty-msg {
+            font-size: 11px;
+            color: #64748b;
+            font-style: italic;
+        }
+    </style>
+</head>
+
+<body>
+    <h3>🛡️ AI SHIELD ULTIMATE</h3>
+
+    <div class="stat-box"><span class="label">Scanned</span><span class="count" id="scanned">0</span></div>
+    <div class="stat-box"><span class="label">Blocked</span><span class="count toxic" id="blocked">0</span></div>
+    <div class="stat-box"><span class="label">Warns</span><span class="count safe" id="typing">0</span></div>
+
+    <div class="section-title">⛔ CUSTOM BLOCK LIST</div>
+
+    <div class="input-group">
+        <input type="text" id="wordInput" placeholder="Add word...">
+        <button id="addBtn">Add</button>
+    </div>
+
+    <div id="wordList">
+        <div class="empty-msg">No active words.</div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>

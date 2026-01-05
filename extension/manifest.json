@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Instagram AI Shield Pro",
+  "version": "2.0",
+  "description": "Full-stack AI protection.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["*://*.instagram.com/*", "http://127.0.0.1:5000/*"],
+  "action": { "default_popup": "popup.html" },
+  "content_scripts": [
+    {
+      "matches": ["*://*.instagram.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}

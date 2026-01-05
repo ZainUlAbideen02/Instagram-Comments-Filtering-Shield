@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Shield | Professional Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* ==========================================================================
+           1. CORE VARIABLES & RESET
+           ========================================================================== */
+        :root {
+            /* Modern Neon Palette (Purple/Blue/Pink) */
+            --bg-deep: #0f172a;
+            /* Dark Slate */
+            --bg-panel: rgba(30, 41, 59, 0.7);
+            /* Glassy Panel */
+
+            --primary: #8b5cf6;
+            /* Violet Neon */
+            --secondary: #ec4899;
+            /* Pink Neon */
+            --accent: #3b82f6;
+            /* Blue */
+
+            --alert: #ef4444;
+            /* Red */
+            --safe: #10b981;
+            /* Emerald */
+
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+
+            --border: 1px solid rgba(255, 255, 255, 0.1);
+            --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+
+            --font-ui: 'Poppins', sans-serif;
+            /* The new formal font */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font-ui);
+            /* Applying Poppins everywhere */
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            /* Subtle Gradient Background */
+            background: radial-gradient(circle at top left, #1e1b4b, #0f172a);
+        }
+
+        /* Animated Blobs for "Attractive" Look */
+        .blob-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 10s infinite ease-in-out;
+        }
+
+        .blob-1 {
+            top: -10%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: var(--primary);
+        }
+
+        .blob-2 {
+            bottom: -10%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: var(--secondary);
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(30px, -30px);
+            }
+
+            100% {
+                transform: translate(0, 0);
+            }
+        }
+
+        /* ==========================================================================
+           2. LAYOUT
+           ========================================================================== */
+        /* Top Navigation */
+        .top-nav {
+            height: 70px;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            z-index: 100;
+        }
+
+        .brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(90deg, #fff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand i {
+            -webkit-text-fill-color: var(--primary);
+            font-size: 1.4rem;
+        }
+
+        .system-status {
+            display: flex;
+            gap: 2rem;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            font-weight: 500;
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr 320px;
+            /* Left | Center | Right */
+            grid-template-rows: 1fr 250px;
+            /* Top | Bottom */
+            gap: 20px;
+            padding: 20px;
+            height: calc(100vh - 70px);
+        }
+
+        /* Panel Styling */
+        .panel {
+            background: var(--bg-panel);
+            backdrop-filter: blur(12px);
+            border: var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s;
+        }
+
+        .panel-header {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* ==========================================================================
+           3. LEFT PANEL: TELEMETRY
+           ========================================================================== */
+        #panel-telemetry {
+            grid-column: 1 / 2;
+            grid-row: 1 / 2;
+        }
+
+        .metric-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .metric-title {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            margin-bottom: 5px;
+        }
+
+        .metric-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .metric-unit {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            font-weight: 400;
+        }
+
+        .chart-box {
+            height: 120px;
+            margin-top: auto;
+        }
+
+        /* ==========================================================================
+           4. CENTER PANEL: SCANNER
+           ========================================================================== */
+        #panel-scanner {
+            grid-column: 2 / 3;
+            grid-row: 1 / 2;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-area {
+            flex-grow: 1;
+            position: relative;
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .input-area:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+        }
+
+        textarea {
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            font-size: 1.1rem;
+            padding: 1.5rem;
+            resize: none;
+            outline: none;
+            line-height: 1.6;
+        }
+
+        /* Heatmap View */
+        #heatmap-view {
+            display: none;
+            width: 100%;
+            height: 100%;
+            padding: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            overflow-y: auto;
+        }
+
+        .highlight-toxic {
+            background: rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-weight: 600;
+            border-bottom: 2px solid var(--alert);
+        }
+
+        .scan-btn {
+            margin-top: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .scan-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(139, 92, 246, 0.4);
+        }
+
+        /* ==========================================================================
+           5. RIGHT PANEL: ANALYTICS
+           ========================================================================== */
+        #panel-analytics {
+            grid-column: 3 / 4;
+            grid-row: 1 / 3;
+        }
+
+        .radar-container {
+            height: 250px;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .score-card {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .big-score {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1;
+            margin: 10px 0;
+            background: linear-gradient(180deg, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-dim);
+        }
+
+        .status-badge.toxic {
+            background: rgba(239, 68, 68, 0.15);
+            color: #fca5a5;
+        }
+
+        .status-badge.safe {
+            background: rgba(16, 185, 129, 0.15);
+            color: #6ee7b7;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: var(--text-dim);
+        }
+
+        /* ==========================================================================
+           6. BOTTOM PANEL: LOGS
+           ========================================================================== */
+        #panel-logs {
+            grid-column: 1 / 3;
+            grid-row: 2 / 3;
+            padding: 0;
+            /* Remove padding for table flushness */
+        }
+
+        .log-header {
+            padding: 1.5rem 1.5rem 0.5rem 1.5rem;
+        }
+
+        .table-container {
+            overflow-y: auto;
+            height: 100%;
+            padding: 0 1.5rem 1.5rem 1.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        th {
+            text-align: left;
+            padding: 12px 10px;
+            color: var(--text-dim);
+            font-weight: 500;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            background: #131a29;
+        }
+
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .dot {
+            height: 8px;
+            width: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 6px;
+        }
+
+        .dot-red {
+            background: var(--alert);
+        }
+
+        .dot-green {
+            background: var(--safe);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="blob-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <nav class="top-nav">
+        <div class="brand">
+            <i class="fas fa-shield-halved"></i>
+            <span>AI Shield</span>
+        </div>
+        <div class="system-status">
+            <span><i class="fas fa-circle" style="color:var(--safe); font-size:0.6rem; margin-right:5px;"></i> System
+                Online</span>
+            <span><i class="fas fa-database" style="margin-right:5px;"></i> Model v1.0</span>
+        </div>
+    </nav>
+
+    <div class="dashboard-grid">
+
+        <div class="panel" id="panel-telemetry">
+            <div class="panel-header">
+                <span>Live Metrics</span>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-title">TYPING SPEED</div>
+                <span class="metric-value" id="wpm-display">0</span> <span class="metric-unit">WPM</span>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-title">INTENSITY SCORE</div>
+                <span class="metric-value" id="jitter-display">0.0</span>
+            </div>
+
+            <div class="chart-box">
+                <canvas id="keystrokeChart"></canvas>
+            </div>
+        </div>
+
+        <div class="panel" id="panel-scanner">
+            <div class="panel-header">
+                <span>Message Analysis</span>
+                <span id="char-count" style="font-weight:400; font-size:0.8rem;">0 / 500</span>
+            </div>
+
+            <div class="input-area">
+                <textarea id="main-input" placeholder="Type a message here to scan for toxicity..."></textarea>
+                <div id="heatmap-view"></div>
+            </div>
+
+            <button class="scan-btn" onclick="runScan()">
+                <span id="btn-text">Run Diagnostics</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <div class="panel" id="panel-analytics">
+            <div class="panel-header">
+                <span>Threat Profile</span>
+            </div>
+
+            <div class="radar-container">
+                <canvas id="radarChart"></canvas>
+            </div>
+
+            <div class="score-card">
+                <div class="metric-title">CONFIDENCE LEVEL</div>
+                <div class="big-score" id="score-display">0%</div>
+                <div class="status-badge" id="verdict-badge">READY TO SCAN</div>
+
+                <div style="margin-top: 30px;">
+                    <div class="stat-row"><span>Profanity Risk</span> <span id="val-profanity">0%</span></div>
+                    <div class="stat-row"><span>Threat Level</span> <span id="val-threat">0%</span></div>
+                    <div class="stat-row"><span>Identity Hate</span> <span id="val-identity">0%</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel" id="panel-logs">
+            <div class="panel-header log-header">
+                <span>Session History</span>
+            </div>
+            <div class="table-container">
+                <table id="log-table">
+                    <thead>
+                        <tr>
+                            <th>TIME</th>
+                            <th>MESSAGE SNIPPET</th>
+                            <th>VERDICT</th>
+                            <th>CONFIDENCE</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. CHART.JS CONFIG
+        // ==========================================
+        Chart.defaults.color = '#64748b';
+        Chart.defaults.font.family = 'Poppins';
+
+        // A. Live Keystroke Graph
+        const ctxKeystroke = document.getElementById('keystrokeChart').getContext('2d');
+        const keystrokeChart = new Chart(ctxKeystroke, {
+            type: 'line',
+            data: {
+                labels: Array(15).fill(''),
+                datasets: [{
+                    label: 'Intensity',
+                    data: Array(15).fill(0),
+                    borderColor: '#8b5cf6', // Violet
+                    borderWidth: 2,
+                    pointRadius: 0,
+                    tension: 0.4,
+                    fill: true,
+                    backgroundColor: 'rgba(139, 92, 246, 0.1)'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { x: { display: false }, y: { display: false, min: 0, max: 100 } },
+                animation: { duration: 0 }
+            }
+        });
+
+        // B. Radar Chart
+        const ctxRadar = document.getElementById('radarChart').getContext('2d');
+        const radarChart = new Chart(ctxRadar, {
+            type: 'radar',
+            data: {
+                labels: ['Toxic', 'Profane', 'Threat', 'Insult', 'Identity'],
+                datasets: [{
+                    label: 'Score',
+                    data: [0, 0, 0, 0, 0],
+                    backgroundColor: 'rgba(236, 72, 153, 0.2)', // Pink transparent
+                    borderColor: '#ec4899',
+                    borderWidth: 2,
+                    pointBackgroundColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { color: 'rgba(255,255,255,0.05)' },
+                        grid: { color: 'rgba(255,255,255,0.05)' },
+                        pointLabels: { color: '#94a3b8', font: { size: 11 } },
+                        suggestedMin: 0,
+                        suggestedMax: 100,
+                        ticks: { display: false }
+                    }
+                },
+                plugins: { legend: { display: false } }
+            }
+        });
+
+        // ==========================================
+        // 2. TYPING LOGIC
+        // ==========================================
+        let lastTime = Date.now();
+
+        document.getElementById('main-input').addEventListener('input', (e) => {
+            const now = Date.now();
+            const delta = now - lastTime;
+            lastTime = now;
+            const len = e.target.value.length;
+
+            // Fake WPM
+            const wpm = Math.min(120, Math.floor((len / 5) / (1 / 60)));
+            // Fake Jitter
+            const jitter = Math.min(100, 1000 / delta);
+
+            document.getElementById('wpm-display').innerText = len > 5 ? Math.floor(Math.random() * 10 + 40) : 0;
+            document.getElementById('jitter-display').innerText = jitter.toFixed(1);
+            document.getElementById('char-count').innerText = `${len} / 500`;
+
+            // Update Graph
+            keystrokeChart.data.datasets[0].data.push(jitter);
+            keystrokeChart.data.datasets[0].data.shift();
+            keystrokeChart.update();
+        });
+
+        // ==========================================
+        // 3. SCAN LOGIC
+        // ==========================================
+        async function runScan() {
+            const input = document.getElementById('main-input');
+            const text = input.value;
+            const btnText = document.getElementById('btn-text');
+            const btn = document.querySelector('.scan-btn');
+
+            if (!text.trim()) return;
+
+            btnText.innerText = "Scanning...";
+            btn.style.opacity = "0.7";
+
+            try {
+                const res = await fetch('/predict', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text: text })
+                });
+                const data = await res.json();
+
+                // Fake Delay
+                await new Promise(r => setTimeout(r, 600));
+
+                updateHeatmap(text, data.triggers);
+                updateAnalytics(data.confidence, text);
+                addLog(text, data);
+
+            } catch (e) {
+                console.error(e);
+                alert("Server Connection Error");
+            } finally {
+                btnText.innerText = "Run Diagnostics";
+                btn.style.opacity = "1";
+            }
+        }
+
+        function updateHeatmap(text, triggers) {
+            const view = document.getElementById('heatmap-view');
+            const input = document.getElementById('main-input');
+
+            input.style.display = 'none';
+            view.style.display = 'block';
+
+            view.onclick = () => {
+                view.style.display = 'none';
+                input.style.display = 'block';
+                input.focus();
+            };
+
+            let html = text;
+            triggers.forEach(t => {
+                if (!t.includes("Score")) {
+                    const regex = new RegExp(`\\b${t}\\b`, 'gi');
+                    html = html.replace(regex, `<span class="highlight-toxic">${t}</span>`);
+                }
+            });
+            view.innerHTML = html;
+        }
+
+        function updateAnalytics(score, text) {
+            const display = document.getElementById('score-display');
+            const badge = document.getElementById('verdict-badge');
+
+            display.innerText = score + "%";
+
+            // Client-side visual estimation
+            let profanity = score > 80 ? 90 : Math.random() * 20;
+            let threat = text.match(/kill|die|hurt/i) ? 95 : 10;
+            let identity = text.match(/gay|woman|black|white/i) ? 85 : 5;
+            let insult = score > 60 ? score : 15;
+
+            // Update Radar
+            radarChart.data.datasets[0].data = [score, profanity, threat, insult, identity];
+            radarChart.update();
+
+            // Update Text
+            document.getElementById('val-profanity').innerText = Math.round(profanity) + "%";
+            document.getElementById('val-threat').innerText = Math.round(threat) + "%";
+            document.getElementById('val-identity').innerText = Math.round(identity) + "%";
+
+            if (score > 75) {
+                badge.innerText = "TOXIC DETECTED";
+                badge.className = "status-badge toxic";
+            } else {
+                badge.innerText = "SAFE CONTENT";
+                badge.className = "status-badge safe";
+            }
+        }
+
+        function addLog(text, data) {
+            const tbody = document.querySelector('#log-table tbody');
+            const row = document.createElement('tr');
+
+            const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            const snippet = text.length > 30 ? text.substring(0, 30) + "..." : text;
+            const dotClass = data.is_toxic ? "dot-red" : "dot-green";
+            const verdict = data.is_toxic ? "Toxic" : "Safe";
+
+            row.innerHTML = `
+                <td>${time}</td>
+                <td style="color:#fff">${snippet}</td>
+                <td><span class="dot ${dotClass}"></span> ${verdict}</td>
+                <td>${data.confidence}%</td>
+            `;
+            tbody.prepend(row);
+        }
+    </script>
+</body>
+
+</html>
